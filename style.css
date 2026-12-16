@@ -13,6 +13,10 @@ header {
 }
 header h1 { margin: 0 0 6px; font-size: 1.7rem; }
 header p { margin: 0; opacity: 0.95; }
+header .cta {
+  display: inline-block; margin-top: 10px; padding: 7px 16px; border-radius: 99px;
+  background: #fff; color: #d7263d; font-weight: 600; text-decoration: none;
+}
 
 #legend {
   display: flex; flex-wrap: wrap; gap: 14px; justify-content: center;
@@ -25,7 +29,8 @@ header p { margin: 0; opacity: 0.95; }
 }
 .confirmed { background: #1f9d55; }
 .lead { background: #f08c00; }
-.gone { background: #8a8f98; }
+.gone, .reported { background: #8a8f98; }
+.crowd { background: #1e5bd8; }
 
 #map { height: 60vh; min-height: 360px; width: 100%; }
 
@@ -44,10 +49,45 @@ section h2 { font-size: 1.2rem; }
   display: inline-block; font-size: 0.75rem; padding: 2px 8px; border-radius: 99px;
   color: #fff; margin-left: 6px; vertical-align: 1px;
 }
-.badge.confirmed, .badge.lead, .badge.gone { border: none; }
+.badge.confirmed, .badge.lead, .badge.gone, .badge.crowd, .badge.reported { border: none; }
 
 .popup h3 { margin: 0 0 4px; font-size: 1rem; }
 .popup p { margin: 3px 0; }
 .popup .note { color: #a15c00; font-size: 0.85rem; }
 
 footer { text-align: center; color: #666; font-size: 0.85rem; padding: 20px 16px 30px; }
+
+/* "Still here?" box in popups */
+.still-here { border-top: 1px solid #e3e6ea; margin-top: 8px; padding-top: 6px; }
+.vote-buttons { display: flex; gap: 6px; margin: 4px 0; }
+.vote-buttons button, .pin-tools button, #dup-warning button {
+  font: inherit; font-size: 0.85rem; padding: 5px 10px; border-radius: 8px;
+  border: 1px solid #c5cbd3; background: #fff; cursor: pointer;
+}
+.vote-buttons button.picked { background: #1e5bd8; border-color: #1e5bd8; color: #fff; }
+.vote-buttons button:disabled { opacity: 0.6; }
+.vote-msg { color: #555; font-size: 0.8rem; }
+
+/* "Send us a spot" form */
+#add .hint, .field .hint { color: #555; font-size: 0.9rem; }
+#spot-form label, #spot-form .field { display: block; margin: 12px 0; font-weight: 600; font-size: 0.9rem; }
+#spot-form .label { display: block; }
+#spot-form input, #spot-form select, #spot-form textarea {
+  display: block; width: 100%; margin-top: 4px; padding: 8px 10px; font: inherit; font-weight: normal;
+  border: 1px solid #c5cbd3; border-radius: 8px; background: #fff;
+}
+#spot-form .row { display: flex; gap: 12px; }
+#spot-form .row label { flex: 1; }
+.pin-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 6px 0; font-weight: normal; }
+#pin-status { color: #555; font-size: 0.85rem; }
+#pick-map { height: 300px; border-radius: 10px; border: 1px solid #c5cbd3; cursor: crosshair; }
+#spot-form .trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+#dup-warning { background: #fff4e0; border: 1px solid #f0c27a; border-radius: 8px; padding: 8px 12px; margin: 10px 0; }
+#dup-warning button { margin: 4px 6px 4px 0; }
+#send {
+  font: inherit; font-weight: 600; padding: 10px 22px; border: none; border-radius: 99px;
+  background: #d7263d; color: #fff; cursor: pointer;
+}
+#send:disabled { opacity: 0.6; }
+#form-msg.error { color: #b3261e; }
+#form-msg.ok { color: #1f7a45; font-weight: 600; }

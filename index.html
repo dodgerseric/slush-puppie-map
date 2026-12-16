@@ -12,15 +12,79 @@
   <header>
     <h1>SoCal Slush Puppie Map</h1>
     <p>Remember these? Find the closest Slush Puppie machine in LA and Orange County.</p>
+    <p class="crowd-only" hidden><a class="cta" href="#add">Know a spot? Add it to the map</a></p>
   </header>
 
   <div id="legend">
-    <span><i class="dot confirmed"></i>Confirmed (seen in person)</span>
+    <span><i class="dot confirmed"></i>Confirmed (seen in person by Mike)</span>
+    <span class="crowd-only" hidden><i class="dot crowd"></i>Crowd verified (<span class="threshold">3</span>+ visitors saw it)</span>
     <span><i class="dot lead"></i>Online lead (not checked yet)</span>
     <span><i class="dot gone"></i>Gone</span>
   </div>
 
   <div id="map"></div>
+
+  <section id="add" class="crowd-only" hidden>
+    <h2>Send us a spot</h2>
+    <p class="hint">Know a Slush Puppie machine that isn't on the map? Add it here. It shows up as an
+      orange <b>Online lead</b>. Once <span class="threshold">3</span> different people tap
+      <b>Still here?</b> on it, it turns blue: <b>Crowd verified</b>.</p>
+
+    <form id="spot-form" novalidate>
+      <label>Place name *
+        <input name="name" required maxlength="80" placeholder="e.g. Jerry's Liquor">
+      </label>
+      <div class="row">
+        <label>Type
+          <select name="type">
+            <option>Gas station</option><option>Liquor store</option><option>Convenience store</option>
+            <option>Market</option><option>Pharmacy</option><option>Restaurant</option><option>Other</option>
+          </select>
+        </label>
+        <label>County
+          <select name="county">
+            <option value="LA">LA County</option><option value="Orange">Orange County</option>
+            <option value="Other SoCal">Somewhere else in SoCal</option>
+          </select>
+        </label>
+      </div>
+      <label>Address
+        <input name="address" maxlength="160" placeholder="Street address, if you know it">
+      </label>
+      <label>City *
+        <input name="city" required maxlength="60" placeholder="e.g. Artesia">
+      </label>
+
+      <div class="field">
+        <span class="label">Where is it? *</span>
+        <span class="hint">Tap the map to drop a pin on the store.</span>
+        <div class="pin-tools">
+          <button type="button" id="find-address">Find the address</button>
+          <button type="button" id="use-location">I'm here now</button>
+          <span id="pin-status">No pin yet</span>
+        </div>
+        <div id="pick-map"></div>
+      </div>
+
+      <label>Notes
+        <textarea name="notes" maxlength="500" rows="2" placeholder="Flavors, where the machine is inside, when you saw it"></textarea>
+      </label>
+      <label>Link (optional)
+        <input name="source" maxlength="300" placeholder="TikTok, Yelp or Google Maps link (https://...)">
+      </label>
+      <label>Photo of the machine (optional, helps us check it)
+        <input name="photo" type="file" accept="image/*">
+      </label>
+      <!-- Spam trap: people never see this box, bots fill it in. -->
+      <label class="trap" aria-hidden="true">Website
+        <input name="website" tabindex="-1" autocomplete="off">
+      </label>
+
+      <div id="dup-warning" hidden></div>
+      <button type="submit" id="send">Send spot</button>
+      <p id="form-msg" role="status"></p>
+    </form>
+  </section>
 
   <section>
     <h2>All spots <span id="count"></span></h2>
@@ -33,6 +97,8 @@
   </footer>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
