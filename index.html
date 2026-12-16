@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SoCal Slush Puppie Map</title>
+  <meta name="description" content="A fan-made map of Slush Puppie machines in LA and Orange County.">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>SoCal Slush Puppie Map</h1>
+    <p>Remember these? Find the closest Slush Puppie machine in LA and Orange County.</p>
+  </header>
+
+  <div id="legend">
+    <span><i class="dot confirmed"></i>Confirmed (seen in person)</span>
+    <span><i class="dot lead"></i>Online lead (not checked yet)</span>
+    <span><i class="dot gone"></i>Gone</span>
+  </div>
+
+  <div id="map"></div>
+
+  <section>
+    <h2>All spots <span id="count"></span></h2>
+    <ul id="list"></ul>
+  </section>
+
+  <footer>
+    Fan-made project. Not affiliated with the Slush Puppie brand.
+    Machines break or get pulled, so check before you drive.
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

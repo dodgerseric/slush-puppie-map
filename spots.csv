@@ -1,0 +1,9 @@
+name,type,address,city,county,status,evidence,phone,hours,last_seen,lat,lng,approximate
+Jerry's Liquor & Water Market,Liquor store,"11402 Artesia Blvd, Artesia, CA 90701",Artesia,LA,Confirmed,Seen in person by Mike,,,2026-12,33.8736,-118.0800,no
+Gas station near Disneyland (name TBD),Gas station,Right off the freeway near Disneyland,Anaheim,Orange,Confirmed,Seen in person by Mike,,,2026-12,33.8121,-117.9190,yes
+Chevron,Gas station,Address not confirmed yet,La Habra,Orange,Online lead,"Yelp review: ""they have Slush Puppies""",,,,33.9319,-117.9462,yes
+Buzz Mart,Convenience store,Address not confirmed yet,Long Beach,LA,Online lead,Yelp review: original Slush Puppie machine,,,,33.7701,-118.1937,yes
+76 Gas Station & Food Mart,Gas station,"3731 E La Palma Ave, Anaheim, CA 92806",Anaheim,Orange,Online lead,Yelp review: cherry and blue raspberry,(714) 630-3740,Open 24 hours,,33.8577,-117.8560,no
+Ramirez Pharmacy,Pharmacy,"2403 E Cesar E Chavez Ave, Los Angeles, CA 90033",Los Angeles (Boyle Heights),LA,Online lead,Reviewer has gone there 30+ years for Slush Puppies,,"Mon-Fri 10:30am-6:30pm, Sat 10:30am-5:30pm, Sun closed",,34.0450,-118.2050,no
+Sinclair Gas & Dino Mart,Gas station,"3130 N Broadway, Los Angeles, CA 90031",Los Angeles (Lincoln Heights),LA,Online lead,Yelp review mentions Slush Puppie,,Open 24 hours,,34.0745,-118.2105,no
+Ash Liquor,Liquor store,Address not confirmed yet,Los Angeles (Lake Balboa),LA,Online lead,Yelp review: Slush Puppie on tap,,,,34.1960,-118.4950,yes
