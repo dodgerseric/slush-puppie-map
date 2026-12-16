@@ -58,6 +58,7 @@ function popupHTML(s) {
     ${s.phone ? `<p>Phone: ${esc(s.phone)}</p>` : ""}
     ${s.evidence ? `<p>${esc(s.evidence)}</p>` : ""}
     ${s.last_seen ? `<p>Last seen: ${esc(s.last_seen)}</p>` : ""}
+    ${/^https:\/\//.test(s.source || "") ? `<p><a href="${esc(s.source)}" target="_blank" rel="noopener">Source</a></p>` : ""}
     ${s.approximate === "yes" ? `<p class="note">Pin is approximate. Exact spot not confirmed yet.</p>` : ""}
     <p><a href="${maps}" target="_blank" rel="noopener">Directions</a></p>
   </div>`;
