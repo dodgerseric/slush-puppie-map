@@ -3,6 +3,6 @@
 // The publishable key is meant to be public. Never put the secret key here.
 // While these are empty, the site works exactly like before: map only, no form, no buttons.
 window.SLUSH_CONFIG = {
-  supabaseUrl: "",   // looks like https://abcdefghijklm.supabase.co
-  supabaseKey: ""    // looks like sb_publishable_...
+  supabaseUrl: "https://yqacvoxmnqwzvwanevhn.supabase.co",
+  supabaseKey: "sb_publishable_OnybducJRQ26PRrICJ2dCw_GV7QXVe_"
 };
