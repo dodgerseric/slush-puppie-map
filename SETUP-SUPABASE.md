@@ -118,3 +118,4 @@ If you set up Supabase before these were added, run each one once in the SQL Edi
 (new query, paste, Run):
 
 - `supabase/02-undo-vote.sql`: lets people tap their "Still here?" answer again to undo it.
+- `supabase/03-toggle-vote.sql`: tapping the same button twice (either "Yes, I saw it" or "No, it's gone") removes the vote, even if the browser forgot what it voted.
