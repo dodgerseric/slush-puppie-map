@@ -176,13 +176,14 @@ security definer
 set search_path = ''
 as $$
 declare
-  cfg    public.settings;
-  ip_h   text := public._caller_hash();
+  cfg     public.settings;
+  ip_h    text := public._caller_hash();
   -- Browser id is scrambled on its own (not mixed with the internet address),
   -- so the same phone on wifi and on cell data still counts once.
-  dev_h  text := encode(sha256(convert_to(
-              (select salt from public.settings where id = 1) || '|device|' || coalesce(p_device, ''), 'UTF8')), 'hex');
-  recent int;
+  dev_h   text := encode(sha256(convert_to(
+               (select salt from public.settings where id = 1) || '|device|' || coalesce(p_device, ''), 'UTF8')), 'hex');
+  recent  int;
+  removed boolean := false;
 begin
   select * into cfg from public.settings where id = 1;
 
@@ -198,19 +199,28 @@ begin
     return jsonb_build_object('ok', false, 'reason', 'unknown_spot');
   end if;
 
-  select count(*) into recent from public.votes
-   where voter_ip = ip_h and created_at > now() - interval '1 day';
-  if recent >= cfg.max_votes_per_day then
-    return jsonb_build_object('ok', false, 'reason', 'too_many');
+  if exists (select 1 from public.votes
+              where spot_key = p_spot_key and (voter_ip = ip_h or voter_dev = dev_h)
+                and still_there = p_still_there) then
+    -- Same button as last time: this tap takes the vote back (toggle off).
+    delete from public.votes
+     where spot_key = p_spot_key and (voter_ip = ip_h or voter_dev = dev_h);
+    removed := true;
+  else
+    select count(*) into recent from public.votes
+     where voter_ip = ip_h and created_at > now() - interval '1 day';
+    if recent >= cfg.max_votes_per_day then
+      return jsonb_build_object('ok', false, 'reason', 'too_many');
+    end if;
+
+    -- One vote per person per spot: drop their old answer, then save the new one.
+    delete from public.votes
+     where spot_key = p_spot_key and (voter_ip = ip_h or voter_dev = dev_h);
+    insert into public.votes (spot_key, voter_ip, voter_dev, still_there)
+    values (p_spot_key, ip_h, dev_h, p_still_there);
   end if;
 
-  -- One vote per person per spot: drop their old answer, then save the new one.
-  delete from public.votes
-   where spot_key = p_spot_key and (voter_ip = ip_h or voter_dev = dev_h);
-  insert into public.votes (spot_key, voter_ip, voter_dev, still_there)
-  values (p_spot_key, ip_h, dev_h, p_still_there);
-
-  return jsonb_build_object('ok', true) || coalesce((
+  return jsonb_build_object('ok', true, 'removed', removed) || coalesce((
     select jsonb_build_object(
       'yes', count(*) filter (where still_there),
       'no',  count(*) filter (where not still_there),
