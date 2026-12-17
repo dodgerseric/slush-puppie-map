@@ -111,3 +111,10 @@ from votes group by spot_key order by yes desc;
 -- Which cities send the most spots
 select city, count(*) from submissions group by city order by count(*) desc;
 ```
+
+## Updates to run later
+
+If you set up Supabase before these were added, run each one once in the SQL Editor
+(new query, paste, Run):
+
+- `supabase/02-undo-vote.sql`: lets people tap their "Still here?" answer again to undo it.
