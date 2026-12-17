@@ -128,7 +128,7 @@ function voteHTML(s) {
       <button type="button" data-vote="yes" class="${mine === "yes" ? "picked" : ""}">Yes, I saw it</button>
       <button type="button" data-vote="no" class="${mine === "no" ? "picked" : ""}">No, it's gone</button>
     </div>
-    <p class="vote-msg">${mine ? `You said: ${mine === "yes" ? "still here" : "gone"}. Tap the other button to change it.` : ""}</p>
+    <p class="vote-msg">${mine ? `You said: ${mine === "yes" ? "still here" : "gone"}. Tap it again to undo, or tap the other button to change it.` : ""}</p>
   </div>`;
 }
 
@@ -201,9 +201,11 @@ async function vote(key, stillThere, box) {
   box.querySelectorAll("button").forEach(b => { b.disabled = true; });
   msg.textContent = "Saving...";
   try {
-    const { data, error } = await db.rpc("vote_spot", {
-      p_spot_key: key, p_still_there: stillThere, p_device: deviceId()
-    });
+    // Tapping the answer you already picked takes your vote back (undo a misclick).
+    const undo = myVotes()[key] === (stillThere ? "yes" : "no");
+    const { data, error } = undo
+      ? await db.rpc("unvote_spot", { p_spot_key: key, p_device: deviceId() })
+      : await db.rpc("vote_spot", { p_spot_key: key, p_still_there: stillThere, p_device: deviceId() });
     if (error) throw error;
     if (!data.ok) {
       msg.textContent = data.reason === "too_many"
@@ -213,9 +215,14 @@ async function vote(key, stillThere, box) {
       return;
     }
     state.votes[key] = { yes: data.yes, no: data.no, last_yes: data.last_yes };
-    const mine = myVotes(); mine[key] = stillThere ? "yes" : "no";
+    const mine = myVotes();
+    if (undo) delete mine[key]; else mine[key] = stillThere ? "yes" : "no";
     localStorage.setItem("sp_votes", JSON.stringify(mine));
     render(key);  // redraw so the pin color and badge update, then reopen this popup
+    if (undo) {
+      const m = document.querySelector(".leaflet-popup-content .vote-msg");
+      if (m) m.textContent = "Vote removed.";
+    }
   } catch (err) {
     console.error(err);
     msg.textContent = "Couldn't reach the server. Check your connection and try again.";
